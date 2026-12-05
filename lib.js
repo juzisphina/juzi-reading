@@ -279,3 +279,16 @@ export function validatePart(p) {
   if (!isIso(p.updated)) errs.push("updated must be an ISO time like 2026-11-14T09:30:00Z");
   return errs;
 }
+
+/** Make a Traditional -> Simplified converter: whole words first (longest first), then single characters. */
+export function makeHans(words, from, to) {
+  const keys = Object.keys(words).sort((a, b) => b.length - a.length);
+  const re = keys.length ? new RegExp(keys.join("|"), "g") : null;
+  const map = new Map([...from].map((c, i) => [c, [...to][i]]));
+  return (s) => {
+    if (!s || !/[\u3400-\u9fff]/.test(s)) return s;
+    if (re) s = s.replace(re, (w) => "\u0000" + keys.indexOf(w) + "\u0001");
+    s = [...s].map((c) => map.get(c) || c).join("");
+    return s.replace(/\u0000(\d+)\u0001/g, (_, i) => words[keys[i]]);
+  };
+}

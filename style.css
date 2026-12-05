@@ -294,3 +294,9 @@ dialog.subs-dlg h3 { color: var(--cover); }
 @media (prefers-color-scheme: dark) { dialog.subs-dlg h3 { color: var(--gold); } }
 .subs-input { width: 100%; min-height: 200px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
   font: 14px/1.5 var(--sans); background: var(--bg); color: var(--ink); resize: vertical; overflow: auto; }
+
+/* 繁體 / 简体 switch in the header */
+.lang-btn { margin-left: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--gold-soft);
+  background: transparent; color: #fff6ec; font: 600 14px var(--sans); cursor: pointer; align-self: center; }
+.lang-btn:hover { background: var(--cover-2); }
+.lang-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

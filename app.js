@@ -1,6 +1,7 @@
 // 橘子讀書 Juzi Reading (juzisphina edition of Daily Reading) — page logic. Pure logic lives in lib.js (tested); this file is DOM, player and sync.
 import { parseVideoId, partFromTitle, fmtTime, parseTime, parseTranscript, textForRange, newPart, newCard, clampRange, sortCards, deleteCard, mergeParts,
-  partStats, partPath, validatePart } from "./lib.js";
+  partStats, partPath, validatePart, makeHans } from "./lib.js";
+import { HANS_WORDS, HANS_CHARS, HANS_TO } from "./hans.js";
 
 const NOTES_REPO = "juzisphina/juzi-reading-notes";
 
@@ -1009,6 +1010,42 @@ function renderSyncPanel() {
   draw();
   return box;
 }
+
+// ---------- 繁體 / 简体 switch: the page is written in 繁體; in 简体 mode every text shown is converted as it appears ----------
+const hansOn = store.get("lang", "hant") === "hans";
+function setupLang() {
+  const nav = document.querySelector("header nav");
+  nav.append(el("button", { type: "button", class: "lang-btn", title: hansOn ? "切換到繁體 Traditional" : "切换到简体 Simplified",
+    onclick: () => { store.set("lang", hansOn ? "hant" : "hans"); location.reload(); } }, hansOn ? "繁體" : "简体"));
+  if (!hansOn) return;
+  document.documentElement.lang = "zh-Hans";
+  const hans = makeHans(HANS_WORDS, HANS_CHARS, HANS_TO);
+  const skip = (n) => n.parentElement?.closest("textarea, script, style, .lang-btn");
+  const fixText = (t) => { if (!skip(t)) { const v = hans(t.data); if (v !== t.data) t.data = v; } };
+  const fixAttrs = (e) => { for (const a of ["title", "placeholder", "aria-label"]) { const v = e.getAttribute(a); if (v) { const w = hans(v); if (w !== v) e.setAttribute(a, w); } } };
+  const fix = (root) => {
+    if (root.nodeType === 3) return fixText(root);
+    if (root.nodeType !== 1) return;
+    fixAttrs(root);
+    root.querySelectorAll("[title], [placeholder], [aria-label]").forEach(fixAttrs);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let t = w.nextNode(); t; t = w.nextNode()) fixText(t);
+  };
+  document.title = hans(document.title);
+  fix(document.body);
+  new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === "characterData") fixText(m.target);
+      else if (m.type === "attributes") fixAttrs(m.target);
+      else m.addedNodes.forEach(fix);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "placeholder", "aria-label"] });
+  const origConfirm = window.confirm, origPrompt = window.prompt, origAlert = window.alert;
+  window.confirm = (m) => origConfirm(hans(String(m)));
+  window.alert = (m) => origAlert(hans(String(m)));
+  window.prompt = (m, d) => origPrompt(hans(String(m)), d);
+}
+setupLang();
 
 // ---------- start ----------
 render();

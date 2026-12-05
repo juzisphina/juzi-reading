@@ -239,3 +239,14 @@ https://buymeacoffee.com/englishwitheric
     [841, "Very cunning."],
   ]);
 });
+
+import { makeHans } from "../lib.js";
+import { HANS_WORDS, HANS_CHARS, HANS_TO } from "../hans.js";
+test("makeHans turns the site's Traditional text into Simplified", () => {
+  const hans = makeHans(HANS_WORDS, HANS_CHARS, HANS_TO);
+  assert.equal(hans("複習 Review"), "复习 Review");
+  assert.equal(hans("貼上影片網址"), "粘贴视频地址");
+  assert.equal(hans("書架 Shelf"), "书架 Shelf");
+  assert.equal(hans("Only English"), "Only English");
+  assert.equal(HANS_CHARS.length, [...HANS_TO].length);
+});
