@@ -300,3 +300,11 @@ dialog.subs-dlg h3 { color: var(--cover); }
   background: transparent; color: #fff6ec; font: 600 14px var(--sans); cursor: pointer; align-self: center; }
 .lang-btn:hover { background: var(--cover-2); }
 .lang-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Phones: no zoom on double-tap (pinch-zoom still works), and no auto-zoom when a field gets focus
+   (iPhone zooms in on any field whose text is smaller than 16px). */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (pointer: coarse) {
+  input, select, textarea { font-size: max(16px, 1em) !important; }
+  textarea.zh { font-size: 17px !important; }
+}
