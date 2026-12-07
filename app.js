@@ -275,7 +275,7 @@ function renderPart(p) {
   const notes = el("div", { class: "notes notebook" },
     el("div", { class: "float-bar nb-bar", title: "浮動時按住這裡拖動 Drag to move when floating" },
       el("div", { class: "nb-tabs", role: "tablist", "aria-label": "筆記本 Notebook" }, cardTabEl, jotTab),
-      el("span", { class: "nb-grip", "aria-hidden": "true" }, "✥"),
+      el("span", { class: "nb-grip", "aria-hidden": "true" }, "✥ 拖動 Drag"),
       el("button", { class: "btn sm when-dock", type: "button", title: "變成可以拖動的小視窗 Make the notebook a floating window",
         onclick: () => setFloat(true) }, "🗗 浮動 Float"),
       el("button", { class: "btn sm when-float", type: "button", title: "放到影片旁邊的空位 Put it beside the video", onclick: () => arrangeFloats() }, "▤ 排整齊"),
