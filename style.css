@@ -415,11 +415,15 @@ textarea.jot-input { flex: 1 1 200px; font: 16px/1.5 var(--sans); min-height: 36
   .card-row.now, .card.now { box-shadow: inset 3px 0 0 var(--cover); }
 }
 
-/* juzi light: cream text on the bright orange bar was unreadable → floating bars use a dark orange with white text */
-@media (prefers-color-scheme: light) {
+/* juzi: light mode had cream text on bright orange, dark mode had dark-brown --gold-soft on dark brown →
+   floating bars use one dark orange with white text in both modes */
+@media (min-width: 1100px) {
   .page.part.floating .float-bar { background: #a8470f; color: #fff; }
   .page.part.floating .float-bar .btn { color: #fff; border-color: #fff; }
   .page.part.floating .float-bar small, .page.part.floating .nb-grip, .page.part.floating .nb-tab { color: #ffe1c4; }
   .page.part.floating .nb-tab[aria-selected=true] { color: #fff; border-bottom-color: #fff; }
   .page.part.floating .notes, .page.part.floating .card-top { border-color: #a8470f; }
+}
+@media (min-width: 1100px) {
+  .page.part.floating .nb-grip { color: #fff; font: 600 13px var(--sans); } /* the drag strip must read as clearly as the buttons */
 }
